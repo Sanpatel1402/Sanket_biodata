@@ -1,0 +1,364 @@
+<canvas #particleCanvas class="particle-canvas"></canvas>
+
+<header class="navbar">
+  <div class="navbar-container">
+    <a href="#" class="logo">
+      <span class="logo-symbol">⌬</span> <span class="name-brand">Sanket Hirani</span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" (click)="toggleMenu()" [class.open]="isMenuOpen()">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+    <nav class="nav-links" id="navLinks" [class.active]="isMenuOpen()">
+      <a href="#about" (click)="closeMenu()" [class.active]="activeSection() === 'about'">About</a>
+      <a href="#skills" (click)="closeMenu()" [class.active]="activeSection() === 'skills'">Soft Skills</a>
+      <a href="#education" (click)="closeMenu()" [class.active]="activeSection() === 'education'">Education</a>
+      <a href="#family" (click)="closeMenu()" [class.active]="activeSection() === 'family'">Family</a>
+      <a href="#hobbies" (click)="closeMenu()" [class.active]="activeSection() === 'hobbies'">Hobbies</a>
+      <a href="#gallery" (click)="closeMenu()" [class.active]="activeSection() === 'gallery'">Gallery</a>
+    </nav>
+  </div>
+</header>
+
+<main class="main-content">
+  <!-- Hero Section -->
+  <section class="hero-section" id="hero">
+    <div class="hero-container">
+      <div class="hero-text-content">
+        <span class="badge">Full Stack .NET Developer</span>
+        <h1 class="hero-headline">
+          <span class="name-brand">Sanket Hirani</span>
+        </h1>
+        <p class="hero-tagline">
+          Bridging molecular sciences and advanced web engineering. Transitioning BSc Chemistry foundations into scalable ASP.NET Core & Angular enterprise applications, with a vision for Cheminformatics and AgTech analytics.
+        </p>
+        <div class="hero-actions">
+          <a href="https://sanket-portfolio-black.vercel.app" target="_blank" rel="noopener" class="btn btn-primary">💼 Professional Experience</a>
+          <a href="tel:+918155947540" class="btn btn-secondary">📞 Call Me</a>
+        </div>
+      </div>
+      <div class="hero-image-container">
+        <div class="glowing-border">
+          <img src="/profile_avatar.jpg" alt="Sanket Hirani Profile" class="hero-profile-image">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Me Section (Reveal) -->
+  <section class="about-section reveal" id="about">
+    <div class="section-container">
+      <span class="section-badge">Narrative</span>
+      <h2 class="section-title">About Me</h2>
+      <div class="about-grid">
+        <div class="about-narrative">
+          <p>
+            I am a Full Stack Developer looking for a challenging role to utilize my technical, database, and Web development skills for organizational growth as well as to enhance my knowledge of new trends in the IT sector.
+          </p>
+          <p>
+            My path to software engineering is unique. Earning my <strong>Bachelor of Science in Chemistry</strong> at Bhakta Kavi Narsinh Mehta University gave me a structured, analytical approach to complex problems. I transitioned into software architecture by coupling my logical chemistry mindset with full-stack frameworks.
+          </p>
+          <p>
+            Today, I leverage my expertise in .NET development, modern frameworks, and full-stack technologies to design, develop, and optimize scalable, user-centric web applications. I focus on merging scientific structure with robust backend APIs (ASP.NET Core/C#) and high-fidelity frontends (Angular/JavaScript), particularly for applications in <strong>Cheminformatics</strong> and <strong>AgTech</strong> telemetry dashboards.
+          </p>
+          <p style="margin-top: 1.5rem;">
+            For a detailed look at my professional project history, enterprise tools, and full list of deployed software integrations, please visit my 
+            <a href="https://sanket-portfolio-black.vercel.app" target="_blank" rel="noopener" class="gradient-text" style="font-weight: 600; text-decoration: underline;">Professional Portfolio &rarr;</a>.
+          </p>
+        </div>
+        <div class="about-sidebar-cards">
+          <!-- Quick Profile Details -->
+          <div class="about-skills-card profile-info-card">
+            <h3>Quick Profile</h3>
+            <ul class="profile-details-list">
+              <li><span>📅 Date of Birth:</span> <strong>14 February 2002</strong></li>
+              <li><span>📐 Height / Weight:</span> <strong>5.11 Feet / 77 kgs</strong></li>
+              <li><span>📍 Native Place:</span> <strong>Bagdu, Junagadh</strong></li>
+              <li><span>📞 Contact No:</span> <strong>+91 81559 47540</strong></li>
+            </ul>
+          </div>
+          <!-- The Intersection Card -->
+          <div class="about-skills-card" style="margin-top: 1.25rem;">
+            <h3>The Intersection</h3>
+            <ul class="intersection-list">
+              <li>
+                <div class="icon">🔬</div>
+                <div>
+                  <h4>Cheminformatics Analysis</h4>
+                  <p>Translating chemical structures and relational molecular formulas into optimized search schemas.</p>
+                </div>
+              </li>
+              <li>
+                <div class="icon">🌱</div>
+                <div>
+                  <h4>AgTech telemetry</h4>
+                  <p>Configuring IoT data ingestion and visual dashboard interfaces for crop telemetry analysis.</p>
+                </div>
+              </li>
+              <li>
+                <div class="icon">💻</div>
+                <div>
+                  <h4>Full Stack C# / .NET</h4>
+                  <p>Architecting secure controllers, background workers, and REST APIs integrated with SQL databases.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Soft Skills Section (Reveal) -->
+  <section class="skills-section reveal" id="skills">
+    <div class="section-container">
+      <span class="section-badge">Qualities</span>
+      <h2 class="section-title">Soft Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h3>Analytical Thinking & Problem Solving</h3>
+          <ul>
+            <li>Scientific chemical mindset applied directly to backend coding architecture.</li>
+            <li>Rigorous system debugging, logical root-cause analysis, and systematic diagnostics.</li>
+            <li>Translating abstract datasets and technical demands into clean operational workflows.</li>
+          </ul>
+        </div>
+        <div class="skill-card">
+          <h3>Adaptability & Continuous Learning</h3>
+          <ul>
+            <li>Rapid learning cycle demonstrated by transitioning from chemistry to full-stack tech.</li>
+            <li>Enthusiastic adoption of new frameworks, languages, and technical specifications.</li>
+            <li>Proactive researcher eager to modernize legacy system dependencies.</li>
+          </ul>
+        </div>
+        <div class="skill-card">
+          <h3>Collaborative Communication</h3>
+          <ul>
+            <li>Natural bridge translator between software engineers and scientific domain experts.</li>
+            <li>Active listener, clear team status reporter, and constructive code reviewer.</li>
+            <li>Highly reliable timeline tracker committed to project milestones and team alignment.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education Section (Reveal) -->
+  <section class="education-section reveal" id="education">
+    <div class="section-container">
+      <span class="section-badge">Academic Milestones</span>
+      <h2 class="section-title">Education</h2>
+      
+      <div class="education-timeline-container">
+        
+        <!-- Portion 1: BSc Chemistry BKNMU -->
+        <div class="education-portion-card">
+          <div class="education-text-block">
+            <div class="education-meta-side">
+              <span class="edu-date">June 2019 – April 2023</span>
+              <span class="edu-score">8.38 CGPA</span>
+            </div>
+            <h3>Bhakta Kavi Narsinh Mehta University, Junagadh</h3>
+            <p class="edu-major">Bachelor of Science in Chemistry</p>
+            <p class="edu-description">
+              Rigorous laboratory analysis, thermodynamic calculations, organic molecular modeling, and structural chemistry protocols. This education trained me in mathematical precision, structured testing, and scientific programming.
+            </p>
+          </div>
+          <div class="education-image-block">
+            <div class="cert-glowing-container">
+              <div class="cert-card-frame">
+                <img src="/chemistry_degree.jpg" alt="BSc Chemistry Degree Certificate" class="cert-degree-image">
+                <div class="cert-banner-tag">BSc Chemistry Certificate</div>
+                <div class="cert-light-ray"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Portion 2: 3RI Python Training -->
+        <div class="education-portion-card">
+          <div class="education-text-block">
+            <div class="education-meta-side">
+              <span class="edu-date">August 2022 – June 2023</span>
+              <span class="edu-score">Certified</span>
+            </div>
+            <h3>3RI Technologies, Pune</h3>
+            <p class="edu-major">Full Stack Python Training Certificate</p>
+            <p class="edu-description">
+              Comprehensive certification training in python backend services, Django REST API development, frontend integrations, and object-oriented software engineering concepts.
+            </p>
+          </div>
+          <div class="education-image-block">
+            <div class="cert-glowing-container">
+              <div class="cert-card-frame">
+                <img src="/python_certificate.jpg" alt="Full Stack Python Certificate" class="cert-degree-image">
+                <div class="cert-banner-tag">Python Training Certificate</div>
+                <div class="cert-light-ray"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Family Details Section (Reveal) -->
+  <section class="family-section reveal" id="family">
+    <div class="section-container">
+      <span class="section-badge">Roots & Values</span>
+      <h2 class="section-title">Family Foundation</h2>
+      <p class="family-intro">
+        Hailing from our native place in <strong>Bagdu, Junagadh</strong>, Gujarat, my family is the grounding pillar of perseverance, core values, and farming heritage that guides my work ethic.
+      </p>
+      <div class="family-cards-grid">
+        <!-- Father -->
+        <div class="family-card">
+          <div class="family-icon">👨‍💼</div>
+          <h3>Father</h3>
+          <p class="family-name"><strong>Mr. Dineshbhai Bhadabhai Hirani</strong></p>
+          <p class="family-text">
+            <strong>Occupation:</strong> Farmer<br>
+            <strong>Contact:</strong> +91 99253 34850
+          </p>
+          <p class="family-subtext">
+            Cultivating our family land of 12 Vighas in Bagdu, instilling hard work and dedication.
+          </p>
+        </div>
+        <!-- Mother -->
+        <div class="family-card">
+          <div class="family-icon">👩‍🍳</div>
+          <h3>Mother</h3>
+          <p class="family-name"><strong>Mrs. Kirtiben Dineshbhai Hirani</strong></p>
+          <p class="family-text">
+            <strong>Occupation:</strong> Housewife
+          </p>
+          <p class="family-subtext">
+            The foundation of our home in Bagdu, teaching kindness, cultural traditions, and resilience.
+          </p>
+        </div>
+        <!-- Maternal Details -->
+        <div class="family-card">
+          <div class="family-icon">🌳</div>
+          <h3>Maternal Details (Mendarda)</h3>
+          <p class="family-name"><strong>Gajera Family</strong></p>
+          <p class="family-text">
+            <strong>Uncles:</strong><br>
+            • Mr. NitinBhai DhirajLal Gajera<br>
+            • Mr. DharmendraBhai DhirajLal Gajera
+          </p>
+          <p class="family-subtext">
+            Our maternal roots located in Mendarda, representing guidance and supportive family bonds.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hobbies & Interests Section (Reveal) -->
+  <section class="hobbies-section reveal" id="hobbies">
+    <div class="section-container">
+      <span class="section-badge">Interests</span>
+      <h2 class="section-title">Hobbies</h2>
+      <div class="hobbies-grid">
+        
+        <div class="hobby-card">
+          <div class="hobby-header">
+            <span class="hobby-emoji">🎬</span>
+            <h3>Gujarati Cinema</h3>
+          </div>
+          <p>
+            Studying the artistic and cultural evolution of regional Gujarati filmmaking, from historic storytelling to the rapid modernization of modern local cinema.
+          </p>
+        </div>
+
+        <div class="hobby-card">
+          <div class="hobby-header">
+            <span class="hobby-emoji">📈</span>
+            <h3>Python Stock Market Tools</h3>
+          </div>
+          <p>
+            Building machine-learning scripts in Python using pandas, numpy, and APIs to run automated indicators, backtest trading patterns, and log market habits.
+          </p>
+        </div>
+
+        <div class="hobby-card">
+          <div class="hobby-header">
+            <span class="hobby-emoji">💰</span>
+            <h3>Personal Finance</h3>
+          </div>
+          <p>
+            Exploring wealth-building methods, mutual fund research, Indian financial markets, and designing custom sheet automation to track investment goals.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section (Reveal) -->
+  <section class="gallery-section reveal" id="gallery">
+    <div class="section-container">
+      <span class="section-badge">Memories</span>
+      <h2 class="section-title">Photo Gallery</h2>
+      <p class="gallery-desc">A visual collection of lifestyle, regional Gujarati roots, and computational interests.</p>
+      <div class="gallery-grid">
+        
+        <div class="gallery-item">
+          <div class="gallery-img-wrapper">
+            <img src="/lifestyle_gallery.jpg" alt="Developer desk lifestyle setup" class="gallery-image">
+            <div class="gallery-caption">
+              <h3>Lifestyle Workstation</h3>
+              <p>Where coding meets focus</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <div class="gallery-img-wrapper">
+            <img src="/family_gallery.jpg" alt="Gujarati cultural background representation" class="gallery-image">
+            <div class="gallery-caption">
+              <h3>Gujarati Roots & Heritage</h3>
+              <p>Visualizing family and regional traditions</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <div class="gallery-img-wrapper">
+            <img src="/hobby_gallery.jpg" alt="Python data science computer dashboard" class="gallery-image">
+            <div class="gallery-caption">
+              <h3>BSc Chemistry degree certificate</h3>
+              <p>Representing Bhakta Kavi Narsinh Mehta University science studies</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-info">
+      <h3>Sanket Hirani</h3>
+      <p>Full Stack .NET Developer & Chemistry Graduate.</p>
+    </div>
+    <div class="footer-links">
+      <a href="#about">About</a>
+      <a href="#skills">Soft Skills</a>
+      <a href="#education">Education</a>
+      <a href="https://sanket-portfolio-black.vercel.app" target="_blank" rel="noopener">Professional Portfolio ↗</a>
+    </div>
+    <div class="footer-contact" id="contact">
+      <p>📧 Email: <a href="mailto:sankethirani1402@gmail.com">sankethirani1402@gmail.com</a></p>
+      <p>📞 Contact: <a href="tel:+918155947540">+91 81559 47540</a></p>
+      <p>🔗 LinkedIn: <a href="https://www.linkedin.com/in/sankethirani" target="_blank" rel="noopener">sankethirani</a></p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 <span class="name-brand">Sanket Hirani</span>. All Rights Reserved. Built with Angular & Cyber-Dark CSS.</p>
+  </div>
+</footer>
