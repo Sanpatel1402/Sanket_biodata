@@ -20,6 +20,10 @@ export class App implements AfterViewInit, OnDestroy {
   protected readonly isMenuOpen = signal(false);
   protected readonly activeSection = signal('about');
 
+  // Lightbox signal controls for stylish popup overlay
+  protected readonly activeLightboxImage = signal<string | null>(null);
+  protected readonly activeLightboxCaption = signal<string | null>(null);
+
   @ViewChild('particleCanvas') canvasRef!: ElementRef<HTMLCanvasElement>;
   
   private animationFrameId: number | null = null;
@@ -34,9 +38,26 @@ export class App implements AfterViewInit, OnDestroy {
     this.isMenuOpen.set(false);
   }
 
+  openLightbox(src: string, caption: string) {
+    this.activeLightboxImage.set(src);
+    this.activeLightboxCaption.set(caption);
+    document.body.style.overflow = 'hidden'; // Stop page scrolling under popup
+  }
+
+  closeLightbox() {
+    this.activeLightboxImage.set(null);
+    this.activeLightboxCaption.set(null);
+    document.body.style.overflow = ''; // Restore scrolling
+  }
+
+  // Close lightbox on Escape key
+  @HostListener('window:keydown.escape', [])
+  onEscapePressed() {
+    this.closeLightbox();
+  }
+
   @HostListener('window:scroll', [])
   onWindowScroll() {
-    // Removed 'experience' from scroll tracker list
     const sections = ['about', 'skills', 'education', 'family', 'hobbies', 'gallery'];
     const scrollPos = window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
     const offset = 120; // Top offsets for sticky headers
@@ -66,7 +87,6 @@ export class App implements AfterViewInit, OnDestroy {
   }
 
   private initScrollReveal() {
-    // Queries all elements with the 'reveal' class and animates them on viewport intersection
     const reveals = document.querySelectorAll('.reveal');
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
@@ -132,7 +152,7 @@ export class App implements AfterViewInit, OnDestroy {
         if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
         if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
 
-        // Mouse attraction/repulsion (push away gently)
+        // Mouse attraction/repulsion
         if (this.mouse.active) {
           const dx = this.mouse.x - p.x;
           const dy = this.mouse.y - p.y;
@@ -150,7 +170,7 @@ export class App implements AfterViewInit, OnDestroy {
         ctx.shadowBlur = 3;
         ctx.shadowColor = p.color;
         ctx.fill();
-        ctx.shadowBlur = 0; // reset
+        ctx.shadowBlur = 0;
 
         // Connections
         for (let j = idx + 1; j < this.particles.length; j++) {

@@ -3,7 +3,7 @@
 <header class="navbar">
   <div class="navbar-container">
     <a href="#" class="logo">
-      <span class="logo-symbol">⌬</span> <span class="name-brand">Sanket Hirani</span>
+      <img src="/profile_avatar.jpg" alt="Sanket Hirani Logo" class="logo-avatar"> <span class="name-brand">Sanket Hirani</span>
     </a>
     <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" (click)="toggleMenu()" [class.open]="isMenuOpen()">
       <span class="bar"></span>
@@ -31,7 +31,7 @@
           <span class="name-brand">Sanket Hirani</span>
         </h1>
         <p class="hero-tagline">
-          Bridging molecular sciences and advanced web engineering. Transitioning BSc Chemistry foundations into scalable ASP.NET Core & Angular enterprise applications, with a vision for Cheminformatics and AgTech analytics.
+          Bridging molecular sciences and advanced web engineering. Transitioning BSc Chemistry foundations into scalable ASP.NET Core & Angular enterprise applications, with a vision for Chemical Informatics and AgTech telemetry.
         </p>
         <div class="hero-actions">
           <a href="https://sanket-portfolio-black.vercel.app" target="_blank" rel="noopener" class="btn btn-primary">💼 Professional Experience</a>
@@ -40,13 +40,13 @@
       </div>
       <div class="hero-image-container">
         <div class="glowing-border">
-          <img src="/profile_avatar.jpg" alt="Sanket Hirani Profile" class="hero-profile-image">
+          <img src="/profile_avatar.jpg" alt="Sanket Hirani Profile" class="hero-profile-image" (click)="openLightbox('/profile_avatar.jpg', 'Sanket Hirani - Full Stack Developer')">
         </div>
       </div>
     </div>
   </section>
 
-  <!-- About Me Section (Reveal) -->
+  <!-- About Me Section (Reveal - Prepend exact Resume Objective copy) -->
   <section class="about-section reveal" id="about">
     <div class="section-container">
       <span class="section-badge">Narrative</span>
@@ -54,7 +54,7 @@
       <div class="about-grid">
         <div class="about-narrative">
           <p>
-            I am a Full Stack Developer looking for a challenging role to utilize my technical, database, and Web development skills for organizational growth as well as to enhance my knowledge of new trends in the IT sector.
+            <strong>Career Objective:</strong> To leverage my expertise in .NET development, modern frameworks, and full-stack technologies to design, develop, and optimize scalable and user-centric web applications. I aim to contribute to a dynamic team by delivering high-quality code, innovative solutions, and efficient system integrations, while continuously enhancing my technical skills and driving business success.
           </p>
           <p>
             My path to software engineering is unique. Earning my <strong>Bachelor of Science in Chemistry</strong> at Bhakta Kavi Narsinh Mehta University gave me a structured, analytical approach to complex problems. I transitioned into software architecture by coupling my logical chemistry mindset with full-stack frameworks.
@@ -73,7 +73,7 @@
             <h3>Quick Profile</h3>
             <ul class="profile-details-list">
               <li><span>📅 Date of Birth:</span> <strong>14 February 2002</strong></li>
-              <li><span>📐 Height / Weight:</span> <strong>5.11 Feet / 77 kgs</strong></li>
+              <li><span>📐 Height / Weight:</span> <strong>5.6 Feet / 75 kgs</strong></li>
               <li><span>📍 Native Place:</span> <strong>Bagdu, Junagadh</strong></li>
               <li><span>📞 Contact No:</span> <strong>+91 81559 47540</strong></li>
             </ul>
@@ -110,34 +110,34 @@
     </div>
   </section>
 
-  <!-- Soft Skills Section (Reveal) -->
+  <!-- Soft Skills Section (Reveal - Populated with exact resume soft skills) -->
   <section class="skills-section reveal" id="skills">
     <div class="section-container">
       <span class="section-badge">Qualities</span>
       <h2 class="section-title">Soft Skills</h2>
       <div class="skills-grid">
         <div class="skill-card">
-          <h3>Analytical Thinking & Problem Solving</h3>
+          <h3>Analytical Debugging & Sprint Delivery</h3>
           <ul>
-            <li>Scientific chemical mindset applied directly to backend coding architecture.</li>
-            <li>Rigorous system debugging, logical root-cause analysis, and systematic diagnostics.</li>
-            <li>Translating abstract datasets and technical demands into clean operational workflows.</li>
+            <li>Strong analytical skills to debug code and resolve performance bottlenecks.</li>
+            <li>Deliver features and fixes within sprint timelines.</li>
+            <li>Comfortable switching between front-end and back-end technologies as needed.</li>
           </ul>
         </div>
         <div class="skill-card">
-          <h3>Adaptability & Continuous Learning</h3>
+          <h3>Adaptability & Ecosystem Learning</h3>
           <ul>
-            <li>Rapid learning cycle demonstrated by transitioning from chemistry to full-stack tech.</li>
-            <li>Enthusiastic adoption of new frameworks, languages, and technical specifications.</li>
-            <li>Proactive researcher eager to modernize legacy system dependencies.</li>
+            <li>Fast learner when introduced to new frameworks or tools.</li>
+            <li>Proactive about keeping up with the latest .NET and JavaScript ecosystem updates.</li>
+            <li>Enthusiastic transition of chemical scientific processes into structured programming practices.</li>
           </ul>
         </div>
         <div class="skill-card">
-          <h3>Collaborative Communication</h3>
+          <h3>Project Management & Team Workflows</h3>
           <ul>
-            <li>Natural bridge translator between software engineers and scientific domain experts.</li>
-            <li>Active listener, clear team status reporter, and constructive code reviewer.</li>
-            <li>Highly reliable timeline tracker committed to project milestones and team alignment.</li>
+            <li>Prioritize multiple tasks and manage deadlines in fast-paced development cycles.</li>
+            <li>Regularly contribute to improving team workflows and code quality.</li>
+            <li>Highly reliable collaborator aligned with project milestones and code review feedback.</li>
           </ul>
         </div>
       </div>
@@ -152,23 +152,53 @@
       
       <div class="education-timeline-container">
         
-        <!-- Portion 1: BSc Chemistry BKNMU -->
+        <!-- Portion 1: Full Stack Python Training -->
         <div class="education-portion-card">
           <div class="education-text-block">
             <div class="education-meta-side">
-              <span class="edu-date">June 2019 – April 2023</span>
-              <span class="edu-score">8.38 CGPA</span>
+              <span class="edu-date">Issued: 10 April 2023</span>
+              <div class="edu-badges-row">
+                <span class="edu-score">Certified</span>
+                <span class="edu-distinction">ID: 23163</span>
+              </div>
             </div>
-            <h3>Bhakta Kavi Narsinh Mehta University, Junagadh</h3>
-            <p class="edu-major">Bachelor of Science in Chemistry</p>
+            <h3>3RI Technologies, Pune</h3>
+            <p class="edu-major">Python Full Stack Training Certificate</p>
             <p class="edu-description">
-              Rigorous laboratory analysis, thermodynamic calculations, organic molecular modeling, and structural chemistry protocols. This education trained me in mathematical precision, structured testing, and scientific programming.
+              Completed all standard academic requirements in full-stack Python software engineering, object-oriented methodologies, Django REST frameworks, and frontend database mapping integrations.
             </p>
           </div>
           <div class="education-image-block">
             <div class="cert-glowing-container">
               <div class="cert-card-frame">
-                <img src="/chemistry_degree.jpg" alt="BSc Chemistry Degree Certificate" class="cert-degree-image">
+                <img src="/python_certificate.jpg" alt="Full Stack Python Certificate" class="cert-degree-image" (click)="openLightbox('/python_certificate.jpg', 'Python Full Stack Training Certificate - 3RI Technologies (ID: 23163)')">
+                <div class="cert-banner-tag">Python Training Certificate</div>
+                <div class="cert-light-ray"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Portion 2: BSc Chemistry BKNMU -->
+        <div class="education-portion-card">
+          <div class="education-text-block">
+            <div class="education-meta-side">
+              <span class="edu-date">June 2019 – April 2023</span>
+              <div class="edu-badges-row">
+                <span class="edu-score">8.24 CGPA</span>
+                <span class="edu-distinction">Distinction (Grade A)</span>
+              </div>
+            </div>
+            <h3>Shri P.K.M. College of Tech. & B.Ed, Junagadh</h3>
+            <p class="edu-major">Bachelor of Science in Chemistry (BKNMU)</p>
+            <p class="edu-description">
+              Rigorous laboratory analysis, thermodynamic calculations, organic molecular modeling, and structural chemistry protocols. Affiliated with Bhakta Kavi Narsinh Mehta University. Graduated with Distinction (Grade A).
+            </p>
+          </div>
+          <div class="education-image-block">
+            <div class="cert-glowing-container">
+              <div class="cert-card-frame">
+                <img src="/chemistry_degree.jpg" alt="BSc Chemistry Degree Certificate" class="cert-degree-image" (click)="openLightbox('/chemistry_degree.jpg', 'BSc Chemistry Degree - Bhakta Kavi Narsinh Mehta University')">
                 <div class="cert-banner-tag">BSc Chemistry Certificate</div>
                 <div class="cert-light-ray"></div>
               </div>
@@ -176,24 +206,54 @@
           </div>
         </div>
 
-        <!-- Portion 2: 3RI Python Training -->
+        <!-- Portion 3: 12th Standard / Higher Secondary (HSC) -->
         <div class="education-portion-card">
           <div class="education-text-block">
             <div class="education-meta-side">
-              <span class="edu-date">August 2022 – June 2023</span>
-              <span class="edu-score">Certified</span>
+              <span class="edu-date">June 2017 – March 2019</span>
+              <div class="edu-badges-row">
+                <span class="edu-score">69.21 PR</span>
+                <span class="edu-distinction">Grade C1</span>
+              </div>
             </div>
-            <h3>3RI Technologies, Pune</h3>
-            <p class="edu-major">Full Stack Python Training Certificate</p>
+            <h3>Gujarat Secondary & Higher Secondary Education Board</h3>
+            <p class="edu-major">12th Standard - Science Stream (GSEB)</p>
             <p class="edu-description">
-              Comprehensive certification training in python backend services, Django REST API development, frontend integrations, and object-oriented software engineering concepts.
+              Completed Higher Secondary Certificate (HSC) in Science Stream in March 2019 with an overall percentile rank of 69.21 and a total score of 415/700. Studied English, Chemistry, Physics, Biology, and Computer Science (theory & practicals).
             </p>
           </div>
           <div class="education-image-block">
             <div class="cert-glowing-container">
               <div class="cert-card-frame">
-                <img src="/python_certificate.jpg" alt="Full Stack Python Certificate" class="cert-degree-image">
-                <div class="cert-banner-tag">Python Training Certificate</div>
+                <img src="/hsc_certificate.jpg" alt="12th Standard HSC Certificate" class="cert-degree-image" (click)="openLightbox('/hsc_certificate.jpg', '12th Standard Higher Secondary Science Certificate (GSEB) - Statement of Marks')">
+                <div class="cert-banner-tag">12th HSC Certificate</div>
+                <div class="cert-light-ray"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Portion 4: 10th Standard / Secondary School Certificate (SSC) -->
+        <div class="education-portion-card">
+          <div class="education-text-block">
+            <div class="education-meta-side">
+              <span class="edu-date">June 2015 – March 2017</span>
+              <div class="edu-badges-row">
+                <span class="edu-score">82.68 PR</span>
+                <span class="edu-distinction">Grade B2</span>
+              </div>
+            </div>
+            <h3>Gujarat Secondary & Higher Secondary Education Board</h3>
+            <p class="edu-major">10th Standard - Secondary Certificate (GSEB)</p>
+            <p class="edu-description">
+              Completed with a percentile rank of 82.68 and a total score of 386/600. Excelled in core subjects including Gujarati, Social Science, Science & Technology, Mathematics, English, and Sanskrit.
+            </p>
+          </div>
+          <div class="education-image-block">
+            <div class="cert-glowing-container">
+              <div class="cert-card-frame">
+                <img src="/ssc_certificate.jpg" alt="10th Standard SSC Certificate" class="cert-degree-image" (click)="openLightbox('/ssc_certificate.jpg', '10th Standard Secondary Certificate (GSEB) - Statement of Marks')">
+                <div class="cert-banner-tag">10th SSC Certificate</div>
                 <div class="cert-light-ray"></div>
               </div>
             </div>
@@ -307,7 +367,7 @@
         
         <div class="gallery-item">
           <div class="gallery-img-wrapper">
-            <img src="/lifestyle_gallery.jpg" alt="Developer desk lifestyle setup" class="gallery-image">
+            <img src="/lifestyle_gallery.jpg" alt="Developer desk lifestyle setup" class="gallery-image" (click)="openLightbox('/lifestyle_gallery.jpg', 'Lifestyle Workstation - Bagdu')">
             <div class="gallery-caption">
               <h3>Lifestyle Workstation</h3>
               <p>Where coding meets focus</p>
@@ -317,7 +377,7 @@
 
         <div class="gallery-item">
           <div class="gallery-img-wrapper">
-            <img src="/family_gallery.jpg" alt="Gujarati cultural background representation" class="gallery-image">
+            <img src="/family_gallery.jpg" alt="Gujarati cultural background representation" class="gallery-image" (click)="openLightbox('/family_gallery.jpg', 'Family Roots & Farming Heritage - Bagdu')">
             <div class="gallery-caption">
               <h3>Gujarati Roots & Heritage</h3>
               <p>Visualizing family and regional traditions</p>
@@ -327,7 +387,7 @@
 
         <div class="gallery-item">
           <div class="gallery-img-wrapper">
-            <img src="/hobby_gallery.jpg" alt="Python data science computer dashboard" class="gallery-image">
+            <img src="/hobby_gallery.jpg" alt="Python data science computer dashboard" class="gallery-image" (click)="openLightbox('/hobby_gallery.jpg', 'BSc Chemistry degree certificate representation')">
             <div class="gallery-caption">
               <h3>BSc Chemistry degree certificate</h3>
               <p>Representing Bhakta Kavi Narsinh Mehta University science studies</p>
@@ -339,6 +399,19 @@
     </div>
   </section>
 </main>
+
+<!-- Stylish Pop-up Lightbox Overlay -->
+@if (activeLightboxImage()) {
+  <div class="lightbox-overlay" (click)="closeLightbox()">
+    <div class="lightbox-content" (click)="$event.stopPropagation()">
+      <button class="lightbox-close" (click)="closeLightbox()" aria-label="Close image popup">&times;</button>
+      <img [src]="activeLightboxImage()" [alt]="activeLightboxCaption()" class="lightbox-image">
+      @if (activeLightboxCaption()) {
+        <p class="lightbox-caption">{{ activeLightboxCaption() }}</p>
+      }
+    </div>
+  </div>
+}
 
 <footer class="footer">
   <div class="footer-container">
