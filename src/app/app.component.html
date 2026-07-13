@@ -18,7 +18,7 @@
       <a href="#education" (click)="closeMenu()" [class.active]="activeSection() === 'education'">Education</a>
       <a href="#family" (click)="closeMenu()" [class.active]="activeSection() === 'family'">Family</a>
       <!-- <a href="#hobbies" (click)="closeMenu()" [class.active]="activeSection() === 'hobbies'">Hobbies</a> -->
-      <!-- <a href="#gallery" (click)="closeMenu()" [class.active]="activeSection() === 'gallery'">Gallery</a> -->
+      <a href="#gallery" (click)="closeMenu()" [class.active]="activeSection() === 'gallery'">Gallery</a>
     </nav>
   </div>
 </header>
@@ -33,9 +33,8 @@
           <span class="name-brand">Sanket Hirani</span>
         </h1>
         <p class="hero-tagline">
-          Bridging molecular sciences and advanced web engineering. Transitioning BSc Chemistry foundations into
-          scalable ASP.NET Core & Angular enterprise applications, with a vision for Chemical Informatics and AgTech
-          telemetry.
+          Bridging molecular sciences and advanced web engineering. Transitioning BSc Chemistry foundations into scalable
+          ASP.NET Core & Angular enterprise applications, with a vision for Chemical Informatics and AgTech telemetry.
         </p>
         <div class="hero-actions">
           <a href="https://sanket-portfolio-black.vercel.app" target="_blank" rel="noopener" class="btn btn-primary">💼
@@ -52,20 +51,27 @@
     </div>
   </section>
 
-  <!-- About Me Section (Reveal - Prepend exact Resume Objective copy) -->
+  <!-- About Me Section (Rearranged & Modernized for Best View) -->
   <section class="about-section reveal" id="about">
     <div class="section-container">
-      <!-- <span class="section-badge">Narrative</span> -->
+      <span class="section-badge">Narrative</span>
       <h2 class="section-title">About Me</h2>
+      
       <div class="about-grid">
+        <!-- Left Column: Narrative Details & Career Objective Quote Box -->
         <div class="about-narrative">
-          <p>
-            <strong>Career Objective:</strong> To leverage my expertise in .NET development, modern frameworks, and
-            full-stack technologies to design, develop, and optimize scalable and user-centric web applications. I aim
-            to contribute to a dynamic team by delivering high-quality code, innovative solutions, and efficient system
-            integrations, while continuously enhancing my technical skills and driving business success.
-          </p>
-          <p>
+          <!-- Featured Objective highlight box -->
+          <div class="objective-highlight-box">
+            <span class="objective-label">🎯 Career Objective</span>
+            <p>
+              "To leverage my expertise in .NET development, modern frameworks, and full-stack technologies to design,
+              develop, and optimize scalable and user-centric web applications. I aim to contribute to a dynamic team by
+              delivering high-quality code, innovative solutions, and efficient system integrations, while continuously
+              enhancing my technical skills and driving business success."
+            </p>
+          </div>
+
+          <!-- <p>
             My path to software engineering is unique. Earning my <strong>Bachelor of Science in Chemistry</strong> at
             Bhakta Kavi Narsinh Mehta University gave me a structured, analytical approach to complex problems. I
             transitioned into software architecture by coupling my logical chemistry mindset with full-stack frameworks.
@@ -77,86 +83,92 @@
             particularly for applications in <strong>Cheminformatics</strong> and <strong>AgTech</strong> telemetry
             dashboards.
           </p>
-          <p style="margin-top: 0.5rem;">
+          <p style="margin-top: 1.25rem;">
             For a detailed look at my professional project history, enterprise tools, and full list of deployed software
             integrations, please visit my
             <a href="https://sanket-portfolio-black.vercel.app" target="_blank" rel="noopener" class="gradient-text"
               style="font-weight: 600; text-decoration: underline;">Professional Portfolio &rarr;</a>.
-          </p>
+          </p> -->
         </div>
+
+        <!-- Right Column: Modernized 2x2 Grid Quick Profile Details -->
         <div class="about-sidebar-cards">
-          <!-- Quick Profile Details -->
-          <div class="about-skills-card profile-info-card">
-            <h3>Quick Profile</h3>
-            <ul class="profile-details-list">
-              <li><span>📅 Date of Birth:</span> <strong>14 February 2002</strong></li>
-              <li><span>📐 Height / Weight:</span> <strong>5.6 Feet / 75 kgs</strong></li>
-              <li><span>📍 Native Place:</span> <strong>Bagdu, Junagadh</strong></li>
-              <li><span>📞 Contact No:</span> <strong>+91 81559 47540</strong></li>
-            </ul>
+          <div class="about-skills-card" style="padding: 2rem;">
+            <h3 style="margin-bottom: 1.25rem; font-size: 1.25rem;">⚡ Quick Profile</h3>
+            <div class="profile-grid-list">
+              <div class="profile-grid-item">
+                <span class="profile-grid-label">📅 Date of Birth</span>
+                <span class="profile-grid-value">14 Feb 2002</span>
+              </div>
+              <div class="profile-grid-item">
+                <span class="profile-grid-label">📐 Height/Weight</span>
+                <span class="profile-grid-value">5.6 ft / 75 kg</span>
+              </div>
+              <div class="profile-grid-item">
+                <span class="profile-grid-label">📍 Native Place</span>
+                <span class="profile-grid-value">Bagdu, Junagadh</span>
+              </div>
+              <div class="profile-grid-item">
+                <span class="profile-grid-label">📞 Contact No</span>
+                <span class="profile-grid-value">+91 81559 47540</span>
+              </div>
+            </div>
           </div>
-          <!-- The Intersection Card -->
-          <div class="about-skills-card" style="margin-top: 0.25rem;">
-            <h3>The Intersection</h3>
-            <ul class="intersection-list">
-              <li>
-                <div class="icon">🔬</div>
-                <div>
-                  <h4>Cheminformatics Analysis</h4>
-                  <p>Translating chemical structures and relational molecular formulas into optimized search schemas.
-                  </p>
-                </div>
-              </li>
-              <li>
-                <div class="icon">🌱</div>
-                <div>
-                  <h4>AgTech telemetry</h4>
-                  <p>Configuring IoT data ingestion and visual dashboard interfaces for crop telemetry analysis.</p>
-                </div>
-              </li>
-              <li>
-                <div class="icon">💻</div>
-                <div>
-                  <h4>Full Stack C# / .NET</h4>
-                  <p>Architecting secure controllers, background workers, and REST APIs integrated with SQL databases.
-                  </p>
-                </div>
-              </li>
-            </ul>
+        </div>
+
+        <!-- The Intersection Card (Spans full width at the bottom for balanced rhythm) -->
+        <div class="about-intersection-row">
+          <h3 class="intersection-row-title">🔬 Merging Science & Technology</h3>
+          <div class="intersection-grid-three">
+            <div class="intersection-card-item">
+              <div class="intersection-icon">🔬</div>
+              <h4>Cheminformatics Analysis</h4>
+              <p>Translating chemical structures and relational molecular formulas into optimized database search schemas.</p>
+            </div>
+            <div class="intersection-card-item">
+              <div class="intersection-icon">🌱</div>
+              <h4>AgTech Telemetry</h4>
+              <p>Configuring IoT data ingestion and visual dashboard telemetry interfaces for agricultural analysis.</p>
+            </div>
+            <div class="intersection-card-item">
+              <div class="intersection-icon">💻</div>
+              <h4>Full Stack C# / .NET</h4>
+              <p>Architecting secure controllers, background workers, and REST APIs integrated with SQL databases.</p>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Soft Skills Section (Reveal - Populated with exact resume soft skills) -->
+  <!-- Soft Skills Section (Reveal - Rearranged & Condensed) -->
   <section class="skills-section reveal" id="skills">
     <div class="section-container">
-      <!-- <span class="section-badge">Qualities</span> -->
+      <span class="section-badge">Qualities</span>
       <h2 class="section-title">Soft Skills</h2>
       <div class="skills-grid">
         <div class="skill-card">
-          <h3>Analytical Debugging & Sprint Delivery</h3>
+          <h3>Problem Solving</h3>
           <ul>
-            <li>Strong analytical skills to debug code and resolve performance bottlenecks.</li>
-            <li>Deliver features and fixes within sprint timelines.</li>
-            <li>Comfortable switching between front-end and back-end technologies as needed.</li>
+            <li>Analytical debugging & bottleneck troubleshooting</li>
+            <li>Full-stack frontend/backend adaptability</li>
+            <li>Tracking modern .NET & JS ecosystem updates</li>
           </ul>
         </div>
         <div class="skill-card">
-          <h3>Adaptability & Ecosystem Learning</h3>
+          <h3>Task Execution</h3>
           <ul>
-            <li>Fast learner when introduced to new frameworks or tools.</li>
-            <li>Proactive about keeping up with the latest .NET and JavaScript ecosystem updates.</li>
-            <li>Enthusiastic transition of chemical scientific processes into structured programming practices.</li>
+            <li>Swift feature delivery within sprint timelines</li>
+            <li>Deadline prioritization in fast-paced cycles</li>
+            <li>Scientific structure applied to code logic</li>
           </ul>
         </div>
         <div class="skill-card">
-          <h3>Project Management & Team Workflows</h3>
+          <h3>Collaboration</h3>
           <ul>
-            <li>Prioritize multiple tasks and manage deadlines in fast-paced development cycles.</li>
-            <li>Regularly contribute to improving team workflows and code quality.</li>
-            <li>Highly reliable collaborator aligned with project milestones and code review feedback.</li>
+            <li>Rapid learning of new frameworks & tools</li>
+            <li>Constructive team workflow optimization</li>
+            <li>Quality assurance and active code reviews</li>
           </ul>
         </div>
       </div>
@@ -166,7 +178,7 @@
   <!-- Education Section (Reveal) -->
   <section class="education-section reveal" id="education">
     <div class="section-container">
-      <!-- <span class="section-badge">Academic Milestones</span> -->
+      <span class="section-badge">Academic Milestones</span>
       <h2 class="section-title">Education</h2>
 
       <div class="education-timeline-container">
@@ -296,7 +308,7 @@
   <!-- Family Details Section (Reveal) -->
   <section class="family-section reveal" id="family">
     <div class="section-container">
-      <!-- <span class="section-badge">Roots & Values</span> -->
+      <span class="section-badge">Roots & Values</span>
       <h2 class="section-title">Family Foundation</h2>
       <p class="family-intro">
         Hailing from our native place in <strong>Bagdu, Junagadh</strong>, Gujarat, my family is the grounding pillar of
@@ -305,7 +317,9 @@
       <div class="family-cards-grid">
         <!-- Father -->
         <div class="family-card">
-          <div class="family-icon">👨‍💼</div>
+          <div class="family-photo-wrapper">
+            <img src="/father_photo.jpg" alt="Dineshbhai Bhadabhai Hirani" class="family-photo" (click)="openLightbox('/father_photo.jpg', 'Mr. Dineshbhai Bhadabhai Hirani')">
+          </div>
           <h3>Father</h3>
           <p class="family-name"><strong>Mr. Dineshbhai Bhadabhai Hirani</strong></p>
           <p class="family-text">
@@ -318,7 +332,9 @@
         </div>
         <!-- Mother -->
         <div class="family-card">
-          <div class="family-icon">👩‍🍳</div>
+          <div class="family-photo-wrapper">
+            <img src="/mother_photo.jpg" alt="Kirtiben Dineshbhai Hirani" class="family-photo" (click)="openLightbox('/mother_photo.jpg', 'Mrs. Kirtiben Dineshbhai Hirani')">
+          </div>
           <h3>Mother</h3>
           <p class="family-name"><strong>Mrs. Kirtiben Dineshbhai Hirani</strong></p>
           <p class="family-text">
@@ -346,6 +362,7 @@
     </div>
   </section>
 
+  <!-- Hobbies & Interests Section (Reveal) -->
   <!-- Hobbies & Interests Section (Reveal)
   <section class="hobbies-section reveal" id="hobbies">
     <div class="section-container">
@@ -390,43 +407,70 @@
   </section>
   -->
 
-  <!-- Gallery Section (Reveal)
+  <!-- Gallery Section (Reveal) -->
   <section class="gallery-section reveal" id="gallery">
     <div class="section-container">
+      <span class="section-badge">Memories</span>
       <h2 class="section-title">Photo Gallery</h2>
-      <p class="gallery-desc">A visual collection of lifestyle, regional Gujarati roots, and computational interests.
-      </p>
+      <p class="gallery-desc">A visual journey of traditional family roots and milestones.</p>
       <div class="gallery-grid">
 
         <div class="gallery-item">
           <div class="gallery-img-wrapper">
-            <img src="/lifestyle_gallery.jpg" alt="Developer desk lifestyle setup" class="gallery-image"
-              (click)="openLightbox('/lifestyle_gallery.jpg', 'Lifestyle Workstation - Bagdu')">
+            <img src="/gallery_1.jpg" alt="" class="gallery-image-blur">
+            <img src="/gallery_1.jpg" alt="Dineshbhai and Kirtiben in traditional turbans" class="gallery-image"
+              (click)="openLightbox('/gallery_1.jpg', 'Father & Mother in Traditional Saffa')">
             <div class="gallery-caption">
-              <h3>Lifestyle Workstation</h3>
-              <p>Where coding meets focus</p>
+              <h3>Father & Mother</h3>
+              <p>Traditional Saffa & Saree</p>
             </div>
           </div>
         </div>
 
         <div class="gallery-item">
           <div class="gallery-img-wrapper">
-            <img src="/family_gallery.jpg" alt="Gujarati cultural background representation" class="gallery-image"
-              (click)="openLightbox('/family_gallery.jpg', 'Family Roots & Farming Heritage - Bagdu')">
+            <img src="/gallery_2.jpg" alt="" class="gallery-image-blur">
+            <img src="/gallery_2.jpg" alt="Father, Sanket, and Mother in traditional turbans" class="gallery-image"
+              (click)="openLightbox('/gallery_2.jpg', 'Family Portrait in Traditional Turbans')">
             <div class="gallery-caption">
-              <h3>Gujarati Roots & Heritage</h3>
-              <p>Visualizing family and regional traditions</p>
+              <h3>Family Portrait</h3>
+              <p>Sanket with Father & Mother</p>
             </div>
           </div>
         </div>
 
         <div class="gallery-item">
           <div class="gallery-img-wrapper">
-            <img src="/hobby_gallery.jpg" alt="Python data science computer dashboard" class="gallery-image"
-              (click)="openLightbox('/hobby_gallery.jpg', 'BSc Chemistry degree certificate representation')">
+            <img src="/gallery_3.jpg" alt="" class="gallery-image-blur">
+            <img src="/gallery_3.jpg" alt="Sanket in traditional yellow kurta with car background" class="gallery-image"
+              (click)="openLightbox('/gallery_3.jpg', 'Sanket - Traditional Kurta Portrait')">
             <div class="gallery-caption">
-              <h3>BSc Chemistry degree certificate</h3>
-              <p>Representing Bhakta Kavi Narsinh Mehta University science studies</p>
+              <h3>Sanket</h3>
+              <p>Traditional Kurta Portrait</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <div class="gallery-img-wrapper">
+            <img src="/gallery_4.jpg" alt="" class="gallery-image-blur">
+            <img src="/gallery_4.jpg" alt="Sanket standing leaning against dark car" class="gallery-image"
+              (click)="openLightbox('/gallery_4.jpg', 'Sanket - Smart Casual Outdoor Portrait')">
+            <div class="gallery-caption">
+              <h3>Outdoor Portrait</h3>
+              <p>Smart Casual Leaning Style</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <div class="gallery-img-wrapper">
+            <img src="/gallery_5.jpg" alt="" class="gallery-image-blur">
+            <img src="/gallery_5.jpg" alt="Selfie of Sanket, Mother, and Father at event" class="gallery-image"
+              (click)="openLightbox('/gallery_5.jpg', 'Family Selfie at Event')">
+            <div class="gallery-caption">
+              <h3>Family Event Selfie</h3>
+              <p>Beautiful Celebratory Moment</p>
             </div>
           </div>
         </div>
@@ -434,7 +478,6 @@
       </div>
     </div>
   </section>
-  -->
 </main>
 
 <!-- Stylish Pop-up Lightbox Overlay -->
@@ -465,12 +508,10 @@
     <div class="footer-contact" id="contact">
       <p>📧 Email: <a href="mailto:sankethirani1402@gmail.com">sankethirani1402@gmail.com</a></p>
       <p>📞 Contact: <a href="tel:+918155947540">+91 81559 47540</a></p>
-      <p>🔗 LinkedIn: <a href="https://www.linkedin.com/in/sankethirani" target="_blank" rel="noopener">sankethirani</a>
-      </p>
+      <p>🔗 LinkedIn: <a href="https://www.linkedin.com/in/sankethirani" target="_blank" rel="noopener">sankethirani</a></p>
     </div>
   </div>
   <div class="footer-bottom">
-    <p>&copy; 2026 <span class="name-brand">Sanket Hirani</span>. All Rights Reserved. Built with Angular & Cyber-Dark
-      CSS.</p>
+    <p>&copy; 2026 <span class="name-brand">Sanket Hirani</span>. All Rights Reserved. Built with Angular & Cyber-Dark CSS.</p>
   </div>
 </footer>
