@@ -400,6 +400,47 @@ li {
   font-weight: 600;
 }
 
+/* Language Toggle Button styling with hover animations and glassmorphism glow */
+.lang-toggle-btn {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 6px 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  margin-left: 0.5rem;
+}
+
+.lang-toggle-btn:hover {
+  border-color: var(--color-cyan);
+  background: rgba(34, 211, 238, 0.05);
+  box-shadow: 0 0 15px rgba(34, 211, 238, 0.2);
+  transform: translateY(-1px);
+}
+
+.lang-badge {
+  transition: var(--transition-fast);
+  color: var(--text-muted);
+}
+
+.lang-badge.active {
+  color: var(--color-cyan);
+  text-shadow: 0 0 8px rgba(34, 211, 238, 0.5);
+}
+
+.lang-divider {
+  color: rgba(255, 255, 255, 0.15);
+  font-weight: 300;
+}
+
 /* Mobile Menu Toggle */
 .menu-toggle {
   display: none;

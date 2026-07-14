@@ -3,8 +3,8 @@
 <header class="navbar">
   <div class="navbar-container">
     <a href="#" class="logo">
-      <img src="/profile_avatar.jpg" alt="Sanket Hirani Logo" class="logo-avatar"> <span class="name-brand">Sanket
-        Hirani</span>
+      <img src="/profile_avatar.jpg" alt="Sanket Hirani Logo" class="logo-avatar">
+      <span class="name-brand">{{ getText('Sanket Hirani', 'સંકેત હિરાણી') }}</span>
     </a>
     <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" (click)="toggleMenu()"
       [class.open]="isMenuOpen()">
@@ -13,12 +13,26 @@
       <span class="bar"></span>
     </button>
     <nav class="nav-links" id="navLinks" [class.active]="isMenuOpen()">
-      <a href="#about" (click)="closeMenu()" [class.active]="activeSection() === 'about'">About</a>
-      <a href="#skills" (click)="closeMenu()" [class.active]="activeSection() === 'skills'">Soft Skills</a>
-      <a href="#education" (click)="closeMenu()" [class.active]="activeSection() === 'education'">Education</a>
-      <a href="#family" (click)="closeMenu()" [class.active]="activeSection() === 'family'">Family</a>
-      <!-- <a href="#hobbies" (click)="closeMenu()" [class.active]="activeSection() === 'hobbies'">Hobbies</a> -->
-      <a href="#gallery" (click)="closeMenu()" [class.active]="activeSection() === 'gallery'">Gallery</a>
+      <a href="#about" (click)="closeMenu()" [class.active]="activeSection() === 'about'">{{ getText('About', 'પરિચય')
+        }}</a>
+      <a href="#skills" (click)="closeMenu()" [class.active]="activeSection() === 'skills'">{{ getText('Soft Skills',
+        'કૌશલ્યો') }}</a>
+      <a href="#education" (click)="closeMenu()" [class.active]="activeSection() === 'education'">{{
+        getText('Education', 'અભ્યાસ') }}</a>
+      <!-- Commented Out Hobbies Link (Preserved) -->
+      <!-- <a href="#hobbies" (click)="closeMenu()" [class.active]="activeSection() === 'hobbies'">{{ getText('Hobbies', 'રસો અને રુચિઓ') }}</a> -->
+      <a href="#family" (click)="closeMenu()" [class.active]="activeSection() === 'family'">{{ getText('Family',
+        'પરિવાર') }}</a>
+      <a href="#gallery" (click)="closeMenu()" [class.active]="activeSection() === 'gallery'">{{ getText('Gallery',
+        'તસવીરો') }}</a>
+
+      <!-- Attractive & Animated Language Toggle button in Navbar -->
+      <button class="lang-toggle-btn" (click)="toggleLanguage()"
+        aria-label="Toggle language between English and Gujarati">
+        <span class="lang-badge" [class.active]="currentLang() === 'EN'">EN</span>
+        <span class="lang-divider">|</span>
+        <span class="lang-badge" [class.active]="currentLang() === 'GJ'">ગુજ</span>
+      </button>
     </nav>
   </div>
 </header>
@@ -28,25 +42,29 @@
   <section class="hero-section" id="hero">
     <div class="hero-container">
       <div class="hero-text-content">
-        <span class="badge">Full Stack .NET Developer</span>
+        <span class="badge">{{ getText('Full Stack .NET Developer', 'ફુલ સ્ટેક .NET ડેવલપર') }}</span>
         <h1 class="hero-headline">
-          <span class="name-brand">Sanket Hirani</span>
+          <span class="name-brand">{{ getText('Sanket Hirani', 'સંકેત હિરાણી') }}</span>
         </h1>
         <p class="hero-tagline">
-          Bridging molecular sciences and advanced web engineering. Transitioning BSc Chemistry foundations into
-          scalable
-          ASP.NET Core & Angular enterprise applications, with a vision for Chemical Informatics and AgTech telemetry.
+          {{ getText('Bridging molecular sciences and advanced web engineering. Transitioning BSc Chemistry foundations
+          into scalable ASP.NET Core & Angular enterprise applications, with a vision for Chemical Informatics and
+          AgTech telemetry.', 'રસાયણશાસ્ત્ર (B.Sc. Chemistry) પૃષ્ઠભૂમિ સાથે સોફ્ટવેર એન્જિનિયરિંગમાં સક્રિય. વેબ
+          આર્કિટેક્ચર, ASP.NET Core અને ફ્રન્ટએન્ડ ટેકનોલોજીસના માધ્યમથી સ્કેલેબલ એપ્લિકેશન્સનું નિર્માણ.') }}
         </p>
         <div class="hero-actions">
-          <a href="https://sanket-portfolio-black.vercel.app" target="_blank" rel="noopener" class="btn btn-primary">💼
-            Professional Experience</a>
-          <a href="tel:+918155947540" class="btn btn-secondary">📞 Call Me</a>
+          <a href="https://sanket-portfolio-black.vercel.app" target="_blank" rel="noopener" class="btn btn-primary">
+            {{ getText('💼 Professional Experience', '💼 કાર્ય અનુભવ') }}
+          </a>
+          <a href="tel:+918155947540" class="btn btn-secondary">
+            {{ getText('📞 Call Me', '📞 સંપર્ક કરો') }}
+          </a>
         </div>
       </div>
       <div class="hero-image-container">
         <div class="glowing-border">
           <img src="/profile_avatar.jpg" alt="Sanket Hirani Profile" class="hero-profile-image"
-            (click)="openLightbox('/profile_avatar.jpg', 'Sanket Hirani - Full Stack Developer')">
+            (click)="openLightbox('/profile_avatar.jpg', getText('Sanket Hirani - Full Stack Developer', 'સંકેત હિરાણી - ફુલ સ્ટેક ડેવલપર'))">
         </div>
       </div>
     </div>
@@ -55,62 +73,46 @@
   <!-- About Me Section (Rearranged & Modernized for Best View) -->
   <section class="about-section reveal" id="about">
     <div class="section-container">
-      <span class="section-badge">Narrative</span>
-      <h2 class="section-title">About Me</h2>
+      <span class="section-badge">{{ getText('Narrative', 'સંક્ષિપ્ત પરિચય') }}</span>
+      <h2 class="section-title">{{ getText('About Me', 'વ્યક્તિગત પરિચય') }}</h2>
 
       <div class="about-grid">
         <!-- Left Column: Narrative Details & Career Objective Quote Box -->
         <div class="about-narrative">
           <!-- Featured Objective highlight box -->
           <div class="objective-highlight-box">
-            <span class="objective-label">🎯 Career Objective</span>
+            <span class="objective-label">{{ getText('🎯 Career Objective', '🎯 કારકિર્દી હેતુ') }}</span>
             <p>
-              "To leverage my expertise in .NET development, modern frameworks, and full-stack technologies to design,
-              develop, and optimize scalable and user-centric web applications. I aim to contribute to a dynamic team by
-              delivering high-quality code, innovative solutions, and efficient system integrations, while continuously
-              enhancing my technical skills and driving business success."
+              {{ getText('"To leverage my expertise in .NET development, modern frameworks, and full-stack technologies
+              to design, develop, and optimize scalable and user-centric web applications. I aim to contribute to a
+              dynamic team by delivering high-quality code, innovative solutions, and efficient system integrations,
+              while continuously enhancing my technical skills and driving business success."', '"વેબ એપ્લિકેશન
+              ડેવલપમેન્ટ ક્ષેત્રે .NET અને ફુલ-સ્ટેક ટેકનોલોજીના ઉપયોગ દ્વારા નવીન અને સ્કેલેબલ ઉકેલો પ્રદાન કરવા.
+              વ્યવસાયિક ક્ષમતાઓ વધારીને ટીમ અને સંસ્થાના વિકાસમાં સક્રિય યોગદાન આપવું."') }}
             </p>
           </div>
-
-          <!-- <p>
-            My path to software engineering is unique. Earning my <strong>Bachelor of Science in Chemistry</strong> at
-            Bhakta Kavi Narsinh Mehta University gave me a structured, analytical approach to complex problems. I
-            transitioned into software architecture by coupling my logical chemistry mindset with full-stack frameworks.
-          </p>
-          <p>
-            Today, I leverage my expertise in .NET development, modern frameworks, and full-stack technologies to
-            design, develop, and optimize scalable, user-centric web applications. I focus on merging scientific
-            structure with robust backend APIs (ASP.NET Core/C#) and high-fidelity frontends (Angular/JavaScript),
-            particularly for applications in <strong>Cheminformatics</strong> and <strong>AgTech</strong> telemetry
-            dashboards.
-          </p>
-          <p style="margin-top: 1.25rem;">
-            For a detailed look at my professional project history, enterprise tools, and full list of deployed software
-            integrations, please visit my
-            <a href="https://sanket-portfolio-black.vercel.app" target="_blank" rel="noopener" class="gradient-text"
-              style="font-weight: 600; text-decoration: underline;">Professional Portfolio &rarr;</a>.
-          </p> -->
         </div>
 
         <!-- Right Column: Modernized 2x2 Grid Quick Profile Details -->
         <div class="about-sidebar-cards">
           <div class="about-skills-card" style="padding: 2rem;">
-            <h3 style="margin-bottom: 1.25rem; font-size: 1.25rem;">⚡ Quick Profile</h3>
+            <h3 style="margin-bottom: 1.25rem; font-size: 1.25rem;">{{ getText('⚡ Quick Profile', '⚡ પ્રોફાઇલ વિગતો') }}
+            </h3>
             <div class="profile-grid-list">
               <div class="profile-grid-item">
-                <span class="profile-grid-label">📅 Date of Birth</span>
-                <span class="profile-grid-value">14 Feb 2002</span>
+                <span class="profile-grid-label">{{ getText('📅 Date of Birth', '📅 જન્મ તારીખ') }}</span>
+                <span class="profile-grid-value">{{ getText('14 Feb 2002', '૧૪ ફેબ્રુઆરી ૨૦૦૨') }}</span>
               </div>
               <div class="profile-grid-item">
-                <span class="profile-grid-label">📐 Height/Weight</span>
-                <span class="profile-grid-value">5.6 ft / 75 kg</span>
+                <span class="profile-grid-label">{{ getText('📐 Height/Weight', '📐 ઊંચાઈ અને વજન') }}</span>
+                <span class="profile-grid-value">{{ getText('5.6 ft / 75 kg', '૫.૬ ફૂટ / ૭૫ કિગ્રા') }}</span>
               </div>
               <div class="profile-grid-item">
-                <span class="profile-grid-label">📍 Native Place</span>
-                <span class="profile-grid-value">Bagdu, Junagadh</span>
+                <span class="profile-grid-label">{{ getText('📍 Native Place', '📍 મૂળ વતન') }}</span>
+                <span class="profile-grid-value">{{ getText('Bagdu, Junagadh', 'બગડુ, જૂનાગઢ') }}</span>
               </div>
               <div class="profile-grid-item">
-                <span class="profile-grid-label">📞 Contact No</span>
+                <span class="profile-grid-label">{{ getText('📞 Contact No', '📞 સંપર્ક નંબર') }}</span>
                 <span class="profile-grid-value">+91 81559 47540</span>
               </div>
             </div>
@@ -119,23 +121,26 @@
 
         <!-- The Intersection Card (Spans full width at the bottom for balanced rhythm) -->
         <div class="about-intersection-row">
-          <h3 class="intersection-row-title">🔬 Merging Science & Technology</h3>
+          <h3 class="intersection-row-title">{{ getText('🔬 Merging Science & Technology', '🔬 વિજ્ઞાન અને ટેકનોલોજીનો
+            સમન્વય') }}</h3>
           <div class="intersection-grid-three">
             <div class="intersection-card-item">
               <div class="intersection-icon">🔬</div>
-              <h4>Cheminformatics Analysis</h4>
-              <p>Translating chemical structures and relational molecular formulas into optimized database search
-                schemas.</p>
+              <h4>{{ getText('Cheminformatics Analysis', 'કેમોઇન્ફોર્મેટિક્સ') }}</h4>
+              <p>{{ getText('Translating chemical structures and relational molecular formulas into optimized database
+                search schemas.', 'રાસાયણિક બંધારણો અને પરમાણુ સૂત્રોને ડેટાબેઝ સર્ચ મોડલ્સ સાથે જોડવા.') }}</p>
             </div>
             <div class="intersection-card-item">
               <div class="intersection-icon">🌱</div>
-              <h4>AgTech Telemetry</h4>
-              <p>Configuring IoT data ingestion and visual dashboard telemetry interfaces for agricultural analysis.</p>
+              <h4>{{ getText('AgTech Telemetry', 'એગ્રીટેક ટેલિમેટ્રી') }}</h4>
+              <p>{{ getText('Configuring IoT data ingestion and visual dashboard telemetry interfaces for agricultural
+                analysis.', 'કૃષિ વિશ્લેષણ માટે સ્માર્ટ આઈઓટી (IoT) ડેટા અને વિઝ્યુઅલ ડેશબોર્ડ નિર્માણ.') }}</p>
             </div>
             <div class="intersection-card-item">
               <div class="intersection-icon">💻</div>
-              <h4>Full Stack C# / .NET</h4>
-              <p>Architecting secure controllers, background workers, and REST APIs integrated with SQL databases.</p>
+              <h4>{{ getText('Full Stack C# / .NET', 'ફુલ સ્ટેક ડેવલપમેન્ટ') }}</h4>
+              <p>{{ getText('Architecting secure controllers, background workers, and REST APIs integrated with SQL
+                databases.', 'C#, .NET અને SQL ડેટાબેઝ સાથે સુરક્ષિત કંટ્રોલર્સ અને REST APIsનું આર્કિટેક્ચર.') }}</p>
             </div>
           </div>
         </div>
@@ -143,34 +148,40 @@
     </div>
   </section>
 
-  <!-- Soft Skills Section (Reveal - Rearranged & Condensed) -->
+  <!-- Soft Skills Section (Reveal - Populated with exact resume soft skills) -->
   <section class="skills-section reveal" id="skills">
     <div class="section-container">
-      <span class="section-badge">Qualities</span>
-      <h2 class="section-title">Soft Skills</h2>
+      <span class="section-badge">{{ getText('Qualities', 'ખાસિયતો') }}</span>
+      <h2 class="section-title">{{ getText('Soft Skills', 'વ્યક્તિગત કૌશલ્યો') }}</h2>
       <div class="skills-grid">
         <div class="skill-card">
-          <h3>Problem Solving</h3>
+          <h3>{{ getText('Problem Solving', 'સમસ્યા નિવારણ (Problem Solving)') }}</h3>
           <ul>
-            <li>Analytical debugging & bottleneck troubleshooting</li>
-            <li>Full-stack frontend/backend adaptability</li>
-            <li>Tracking modern .NET & JS ecosystem updates</li>
+            <li>{{ getText('Analytical debugging & bottleneck troubleshooting', 'જટિલ કોડિંગ સમસ્યાઓનું તાર્કિક નિવારણ')
+              }}</li>
+            <li>{{ getText('Full-stack frontend/backend adaptability', 'ફ્રન્ટએન્ડ અને બેકએન્ડ ટેકનોલોજીની સમજ') }}</li>
+            <li>{{ getText('Tracking modern .NET & JS ecosystem updates', 'નવી ટેકનોલોજી ઝડપથી અપનાવવાની ક્ષમતા') }}
+            </li>
           </ul>
         </div>
         <div class="skill-card">
-          <h3>Task Execution</h3>
+          <h3>{{ getText('Task Execution', 'કાર્ય પૂર્ણતા (Task Execution)') }}</h3>
           <ul>
-            <li>Swift feature delivery within sprint timelines</li>
-            <li>Deadline prioritization in fast-paced cycles</li>
-            <li>Scientific structure applied to code logic</li>
+            <li>{{ getText('Swift feature delivery within sprint timelines', 'નક્કી કરેલા સમયગાળામાં કાર્ય પૂર્ણ કરવું')
+              }}</li>
+            <li>{{ getText('Deadline prioritization in fast-paced cycles', 'કાર્યની અગ્રતા નક્કી કરીને પરિણામ લાવવું')
+              }}</li>
+            <li>{{ getText('Scientific structure applied to code logic', 'વૈજ્ઞાનિક શિસ્ત સાથે કોડિંગ લોજિકનું નિર્માણ')
+              }}</li>
           </ul>
         </div>
         <div class="skill-card">
-          <h3>Collaboration</h3>
+          <h3>{{ getText('Collaboration', 'ટીમવર્ક (Collaboration)') }}</h3>
           <ul>
-            <li>Rapid learning of new frameworks & tools</li>
-            <li>Constructive team workflow optimization</li>
-            <li>Quality assurance and active code reviews</li>
+            <li>{{ getText('Rapid learning of new frameworks & tools', 'સહકર્મીઓ સાથે સારો તાલમેલ અને ચર્ચા') }}</li>
+            <li>{{ getText('Constructive team workflow optimization', 'ટીમ વર્કફ્લોને પ્રોત્સાહન અને મદદ') }}</li>
+            <li>{{ getText('Quality assurance and active code reviews', 'ગુણવત્તા નિયંત્રણ અને સકારાત્મક કોડ રિવ્યુ') }}
+            </li>
           </ul>
         </div>
       </div>
@@ -180,8 +191,8 @@
   <!-- Education Section (Reveal) -->
   <section class="education-section reveal" id="education">
     <div class="section-container">
-      <span class="section-badge">Academic Milestones</span>
-      <h2 class="section-title">Education</h2>
+      <span class="section-badge">{{ getText('Academic Milestones', 'શૈક્ષણિક કારકિર્દી') }}</span>
+      <h2 class="section-title">{{ getText('Education', 'અભ્યાસ અને પ્રમાણપત્રો') }}</h2>
 
       <div class="education-timeline-container">
 
@@ -189,25 +200,29 @@
         <div class="education-portion-card">
           <div class="education-text-block">
             <div class="education-meta-side">
-              <span class="edu-date">Issued: 10 April 2023</span>
+              <span class="edu-date">{{ getText('Issued: 10 April 2023', 'પ્રમાણપત્ર તારીખ: ૧૦ એપ્રિલ ૨૦૨૩') }}</span>
               <div class="edu-badges-row">
-                <span class="edu-score">Certified</span>
+                <span class="edu-score">{{ getText('Certified', 'પ્રમાણિત') }}</span>
                 <span class="edu-distinction">ID: 23163</span>
               </div>
             </div>
-            <h3>3RI Technologies, Pune</h3>
-            <p class="edu-major">Python Full Stack Training Certificate</p>
+            <h3>{{ getText('3RI Technologies, Pune', '૩આરઆઈ ટેકનોલોજીસ, પુણે') }}</h3>
+            <p class="edu-major">{{ getText('Python Full Stack Training Certificate', 'પાયથોન ફુલ સ્ટેક ડેવલપમેન્ટ
+              પ્રમાણપત્ર') }}</p>
             <p class="edu-description">
-              Completed all standard academic requirements in full-stack Python software engineering, object-oriented
-              methodologies, Django REST frameworks, and frontend database mapping integrations.
+              {{ getText('Completed all standard academic requirements in full-stack Python software engineering,
+              object-oriented methodologies, Django REST frameworks, and frontend database mapping integrations.',
+              'પાયથોન સોફ્ટવેર એન્જિનિયરિંગ, ઓબ્જેક્ટ ઓરિએન્ટેડ પ્રોગ્રામિંગ, જેન્ગો ફ્રેમવર્ક અને ડેટાબેઝ ઇન્ટિગ્રેશન
+              સંબંધિત અભ્યાસ પૂર્ણ કર્યો.') }}
             </p>
           </div>
           <div class="education-image-block">
             <div class="cert-glowing-container">
               <div class="cert-card-frame">
                 <img src="/python_certificate.jpg" alt="Full Stack Python Certificate" class="cert-degree-image"
-                  (click)="openLightbox('/python_certificate.jpg', 'Python Full Stack Training Certificate - 3RI Technologies (ID: 23163)')">
-                <div class="cert-banner-tag">Python Training Certificate</div>
+                  (click)="openLightbox('/python_certificate.jpg', getText('Python Full Stack Training Certificate - 3RI Technologies (ID: 23163)', 'પાયથોન ફુલ સ્ટેક ટ્રેનિંગ પ્રમાણપત્ર - ૩RI ટેક્નોલોજીસ (ID: 23163)'))">
+                <div class="cert-banner-tag">{{ getText('Python Training Certificate', 'પાયથોન તાલીમ પ્રમાણપત્ર') }}
+                </div>
                 <div class="cert-light-ray"></div>
               </div>
             </div>
@@ -218,26 +233,31 @@
         <div class="education-portion-card">
           <div class="education-text-block">
             <div class="education-meta-side">
-              <span class="edu-date">June 2019 – April 2023</span>
+              <span class="edu-date">{{ getText('June 2019 – April 2023', 'જૂન ૨૦૧૯ – એપ્રિલ ૨૦૨૩') }}</span>
               <div class="edu-badges-row">
                 <span class="edu-score">8.24 CGPA</span>
-                <span class="edu-distinction">Distinction (Grade A)</span>
+                <span class="edu-distinction">{{ getText('Distinction (Grade A)', 'પ્રથમ વર્ગ સાથે ઉત્તીર્ણ (ગ્રેડ A)')
+                  }}</span>
               </div>
             </div>
-            <h3>Shri P.K.M. College of Tech. & B.Ed, Junagadh</h3>
-            <p class="edu-major">Bachelor of Science in Chemistry (BKNMU)</p>
+            <h3>{{ getText('Shri P.K.M. College of Tech. & B.Ed, Junagadh', 'શ્રી પી.કે.એમ. કોલેજ ઓફ ટેકનોલોજી અને
+              બી.એડ, જૂનાગઢ') }}</h3>
+            <p class="edu-major">{{ getText('Bachelor of Science in Chemistry (BKNMU)', 'બી.એસસી. કેમિસ્ટ્રી (ભક્ત કવિ
+              નરસિંહ મહેતા યુનિવર્સિટી)') }}</p>
             <p class="edu-description">
-              Rigorous laboratory analysis, thermodynamic calculations, organic molecular modeling, and structural
-              chemistry protocols. Affiliated with Bhakta Kavi Narsinh Mehta University. Graduated with Distinction
-              (Grade A).
+              {{ getText('Rigorous laboratory analysis, thermodynamic calculations, organic molecular modeling, and
+              structural chemistry protocols. Affiliated with Bhakta Kavi Narsinh Mehta University. Graduated with
+              Distinction (Grade A).', 'લેબોરેટરી પ્રયોગો, ઓર્ગેનિક મોલેક્યુલર કેમિસ્ટ્રી અને રાસાયણિક સિદ્ધાંતોનો
+              ઊંડાણપૂર્વક અભ્યાસ. ભક્ત કવિ નરસિંહ મહેતા યુનિવર્સિટી સાથે સંલગ્ન.') }}
             </p>
           </div>
           <div class="education-image-block">
             <div class="cert-glowing-container">
               <div class="cert-card-frame">
                 <img src="/chemistry_degree.jpg" alt="BSc Chemistry Degree Certificate" class="cert-degree-image"
-                  (click)="openLightbox('/chemistry_degree.jpg', 'BSc Chemistry Degree - Bhakta Kavi Narsinh Mehta University')">
-                <div class="cert-banner-tag">BSc Chemistry Certificate</div>
+                  (click)="openLightbox('/chemistry_degree.jpg', getText('BSc Chemistry Degree - Bhakta Kavi Narsinh Mehta University', 'બી.એસસી. કેમિસ્ટ્રી ડિગ્રી - ભક્ત કવિ નરસિંહ મહેતા યુનિવર્સિટી'))">
+                <div class="cert-banner-tag">{{ getText('BSc Chemistry Certificate', 'બી.એસસી. કેમિસ્ટ્રી પ્રમાણપત્ર')
+                  }}</div>
                 <div class="cert-light-ray"></div>
               </div>
             </div>
@@ -248,26 +268,29 @@
         <div class="education-portion-card">
           <div class="education-text-block">
             <div class="education-meta-side">
-              <span class="edu-date">June 2017 – March 2019</span>
+              <span class="edu-date">{{ getText('June 2017 – March 2019', 'જૂન ૨૦૧૭ – માર્ચ ૨૦૧૯') }}</span>
               <div class="edu-badges-row">
                 <span class="edu-score">69.21 PR</span>
                 <span class="edu-distinction">Grade C1</span>
               </div>
             </div>
-            <h3>Gujarat Secondary & Higher Secondary Education Board</h3>
-            <p class="edu-major">12th Standard - Science Stream (GSEB)</p>
+            <h3>{{ getText('Gujarat Secondary & Higher Secondary Education Board', 'ગુજરાત માધ્યમિક અને ઉચ્ચતર માધ્યમિક
+              શિક્ષણ બોર્ડ') }}</h3>
+            <p class="edu-major">{{ getText('12th Standard - Science Stream (GSEB)', 'ધોરણ ૧૨ - વિજ્ઞાન પ્રવાહ (GSEB)')
+              }}</p>
             <p class="edu-description">
-              Completed Higher Secondary Certificate (HSC) in Science Stream in March 2019 with an overall percentile
-              rank of 69.21 and a total score of 415/700. Studied English, Chemistry, Physics, Biology, and Computer
-              Science (theory & practicals).
+              {{ getText('Completed Higher Secondary Certificate (HSC) in Science Stream in March 2019 with an overall
+              percentile rank of 69.21 and a total score of 415/700. Studied English, Chemistry, Physics, Biology, and
+              Computer Science (theory & practicals).', 'માર્ચ ૨૦૧૯માં GSEB બોર્ડમાંથી વિજ્ઞાન પ્રવાહ પૂર્ણ કર્યો. ૬૯.૨૧
+              પર્સન્ટાઇલ સાથે કુલ ૪૧processor ગુણ પ્રાપ્ત કર્યા.') }}
             </p>
           </div>
           <div class="education-image-block">
             <div class="cert-glowing-container">
               <div class="cert-card-frame">
                 <img src="/hsc_certificate.jpg" alt="12th Standard HSC Certificate" class="cert-degree-image"
-                  (click)="openLightbox('/hsc_certificate.jpg', '12th Standard Higher Secondary Science Certificate (GSEB) - Statement of Marks')">
-                <div class="cert-banner-tag">12th HSC Certificate</div>
+                  (click)="openLightbox('/hsc_certificate.jpg', getText('12th Standard Higher Secondary Science Certificate (GSEB) - Statement of Marks', '૧૨મું ધોરણ વિજ્ઞાન પ્રવાહ પ્રમાણપત્ર (GSEB) - ગુણપત્રક'))">
+                <div class="cert-banner-tag">{{ getText('12th HSC Certificate', 'ધોરણ ૧૨ પ્રમાણપત્ર') }}</div>
                 <div class="cert-light-ray"></div>
               </div>
             </div>
@@ -278,25 +301,28 @@
         <div class="education-portion-card">
           <div class="education-text-block">
             <div class="education-meta-side">
-              <span class="edu-date">June 2015 – March 2017</span>
+              <span class="edu-date">{{ getText('June 2015 – March 2017', 'જૂન ૨૦૧૫ – માર્ચ ૨૦૧૭') }}</span>
               <div class="edu-badges-row">
                 <span class="edu-score">82.68 PR</span>
                 <span class="edu-distinction">Grade B2</span>
               </div>
             </div>
-            <h3>Gujarat Secondary & Higher Secondary Education Board</h3>
-            <p class="edu-major">10th Standard - Secondary Certificate (GSEB)</p>
+            <h3>{{ getText('Gujarat Secondary & Higher Secondary Education Board', 'ગુજરાત માધ્યમિક અને ઉચ્ચતર માધ્યમિક
+              શિક્ષણ બોર્ડ') }}</h3>
+            <p class="edu-major">{{ getText('10th Standard - Secondary Certificate (GSEB)', 'ધોરણ ૧૦ (GSEB)') }}</p>
             <p class="edu-description">
-              Completed with a percentile rank of 82.68 and a total score of 386/600. Excelled in core subjects
-              including Gujarati, Social Science, Science & Technology, Mathematics, English, and Sanskrit.
+              {{ getText('Completed with a percentile rank of 82.68 and a total score of 386/600. Excelled in core
+              subjects including Gujarati, Social Science, Science & Technology, Mathematics, English, and Sanskrit.',
+              'માર્ચ ૨૦૧૭માં GSEB બોર્ડમાંથી ધોરણ ૧૦ પાસ કર્યું. ૮૨.૬૮ પર્સન્ટાઇલ સાથે કુલ ૩૮૬/૬૦૦ ગુણ પ્રાપ્ત કર્યા.')
+              }}
             </p>
           </div>
           <div class="education-image-block">
             <div class="cert-glowing-container">
               <div class="cert-card-frame">
                 <img src="/ssc_certificate.jpg" alt="10th Standard SSC Certificate" class="cert-degree-image"
-                  (click)="openLightbox('/ssc_certificate.jpg', '10th Standard Secondary Certificate (GSEB) - Statement of Marks')">
-                <div class="cert-banner-tag">10th SSC Certificate</div>
+                  (click)="openLightbox('/ssc_certificate.jpg', getText('10th Standard Secondary Certificate (GSEB) - Statement of Marks', '૧૦મું ધોરણ માધ્યમિક પ્રમાણપત્ર (GSEB) - ગુણપત્રક'))">
+                <div class="cert-banner-tag">{{ getText('10th SSC Certificate', 'ધોરણ ૧૦ પ્રમાણપત્ર') }}</div>
                 <div class="cert-light-ray"></div>
               </div>
             </div>
@@ -307,96 +333,131 @@
     </div>
   </section>
 
+  <!-- Commented Out Work Experience Section (Preserved as request) -->
+  <!--
+  <section class="experience-section" id="experience">
+    <div class="section-container">
+      <span class="section-badge">{{ getText('Career Timeline', 'કારકિર્દી વિગતો') }}</span>
+      <h2 class="section-title">{{ getText('Work Experience', 'કાર્ય અનુભવ') }}</h2>
+      
+      <div class="experience-timeline">
+         
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="time-period">{{ getText('October 2023 - Present', 'ઓક્ટોબર ૨૦૨૩ - વર્તમાન') }}</span>
+            <h3>{{ getText('Full Stack .NET Developer', 'ફુલ સ્ટેક .NET ડેવલપર') }}</h3>
+            <p class="company-name">BRV WEBTECH</p>
+            <p class="experience-desc">
+              {{ getText('Designing, developing, and maintaining enterprise web applications with responsive user interfaces and scalable database layers.', 'એન્ટરપ્રાઇઝ વેબ એપ્લિકેશન્સનું નિર્માણ અને જાળવણી.') }}
+            </p>
+            <ul class="experience-bullets">
+              <li>{{ getText('Designed, developed, and maintained web applications using ASP.NET MVC and C#.', 'ASP.NET MVC અને C# ના ઉપયોગથી એપ્લિકેશન ડેવલપમેન્ટ.') }}</li>
+              <li>{{ getText('Designed responsive interfaces using HTML5, CSS3, jQuery, JSON, and JavaScript frameworks such as Bootstrap.', 'બૂટસ્ટ્રેપ, જેકવેરી અને સીએસએસ દ્વારા રિસ્પોન્સિવ યુઝર ઇન્ટરફેસનું નિર્માણ.') }}</li>
+              <li>{{ getText('Built and deployed database schemas and queries using .NET Framework and SQL Server.', 'SQL સર્વર અને .NET ફ્રેમવર્ક દ્વારા ડેટાબેઝ સ્કીમા ડિઝાઇન.') }}</li>
+              <li>{{ getText('Researched and integrated new tools to modernize legacy systems, reducing technical debt by 25%.', 'સિસ્ટમને મોર્ડનાઇઝ કરવા માટે નવા ટૂલ્સનું એકીકરણ.') }}</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  -->
+
   <!-- Family Details Section (Reveal) -->
   <section class="family-section reveal" id="family">
     <div class="section-container">
-      <span class="section-badge">Roots & Values</span>
-      <h2 class="section-title">Family Foundation</h2>
+      <span class="section-badge">{{ getText('Roots & Values', 'કૌટુંબિક પૃષ્ઠભૂમિ') }}</span>
+      <h2 class="section-title">{{ getText('Family Foundation', 'કૌટુંબિક પરિચય') }}</h2>
       <p class="family-intro">
-        Hailing from our native place in <strong>Bagdu, Junagadh</strong>, Gujarat, my family is the grounding pillar of
-        perseverance, core values, and farming heritage that guides my work ethic.
+        {{ getText('Hailing from our native place in Bagdu, Junagadh, Gujarat, my family is the grounding pillar of
+        perseverance, core values, and farming heritage that guides my work ethic.', 'જૂનાગઢ જિલ્લાના બગડુ ગામના વતની
+        તરીકે, મારા પરિવારના સંસ્કારો અને ખેતીની પૃષ્ઠભૂમિ મારી મહેનતની પ્રેરણા છે.') }}
       </p>
       <div class="family-cards-grid">
         <!-- Father -->
         <div class="family-card">
           <div class="family-icon">👨‍💼</div>
-          <h3>Father</h3>
-          <p class="family-name"><strong>Mr. Dineshbhai Bhadabhai Hirani</strong></p>
+          <h3>{{ getText('Father', 'પિતા') }}</h3>
+          <p class="family-name"><strong>{{ getText('Mr. Dineshbhai Bhadabhai Hirani', 'શ્રી દિનેશભાઈ ભાદાભાઈ હિરાણી')
+              }}</strong></p>
           <p class="family-text">
-            <strong>Occupation:</strong> Farmer<br>
-            <strong>Contact:</strong> +91 99253 34850
+            <strong>{{ getText('Occupation:', 'વ્યવસાય:') }}</strong> {{ getText('Farmer', 'ખેતીકામ (ખેડૂત)') }}<br>
+            <strong>{{ getText('Contact:', 'સંપર્ક નંબર:') }}</strong> +91 99253 34850
           </p>
           <p class="family-subtext">
-            Cultivating our family land of 12 Vighas in Bagdu, instilling hard work and dedication.
+            {{ getText('Cultivating our family land of 12 Vighas in Bagdu, instilling hard work and dedication.', 'બગડુ
+            ગામમાં ૧૨ વીઘા જમીન પર સક્રિય ખેતીકામ કરે છે, જેઓ શિસ્ત અને પ્રામાણિકતાના મૂલ્યો શીખવે છે.') }}
           </p>
         </div>
         <!-- Mother -->
         <div class="family-card">
           <div class="family-icon">👩‍🍳</div>
-          <h3>Mother</h3>
-          <p class="family-name"><strong>Mrs. Kirtiben Dineshbhai Hirani</strong></p>
+          <h3>{{ getText('Mother', 'માતા') }}</h3>
+          <p class="family-name"><strong>{{ getText('Mrs. Kirtiben Dineshbhai Hirani', 'શ્રીમતી કીર્તિબેન દિનેશભાઈ
+              હિરાણી') }}</strong></p>
           <p class="family-text">
-            <strong>Occupation:</strong> Housewife
+            <strong>{{ getText('Occupation:', 'વ્યવસાય:') }}</strong> {{ getText('Housewife', 'ગૃહણી') }}
           </p>
           <p class="family-subtext">
-            The foundation of our home in Bagdu, teaching kindness, cultural traditions, and resilience.
+            {{ getText('The foundation of our home in Bagdu, teaching kindness, cultural traditions, and resilience.',
+            'ઘરની સંભાળ સાથે કૌટુંબિક પરંપરાઓ અને સંસ્કારનું સિંચન કરે છે.') }}
           </p>
         </div>
         <!-- Maternal Details -->
         <div class="family-card">
           <div class="family-icon">🌳</div>
-          <h3>Maternal Details (Mendarda)</h3>
-          <p class="family-name"><strong>Gajera Family</strong></p>
+          <h3>{{ getText('Maternal Details (Mendarda)', 'મોસાળ પક્ષ (મેંદરડા)') }}</h3>
+          <p class="family-name"><strong>{{ getText('Gajera Family', 'ગજેરા પરિવાર') }}</strong></p>
           <p class="family-text">
-            <strong>Uncles:</strong><br>
+            <strong>{{ getText('Uncles:', 'મોસાળ પક્ષના સભ્યો:') }}</strong><br>
             • Mr. NitinBhai DhirajLal Gajera<br>
             • Mr. DharmendraBhai DhirajLal Gajera
           </p>
           <p class="family-subtext">
-            Our maternal roots located in Mendarda, representing guidance and supportive family bonds.
+            {{ getText('Our maternal roots located in Mendarda, representing guidance and supportive family bonds.',
+            'અમારા મોસાળ પક્ષ મેંદરડા ગામમાં છે, જે કૌટુંબિક સંબંધો અને પ્રેરણાદાયી સ્નેહ પૂરો પાડે છે.') }}
           </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Hobbies & Interests Section (Reveal) -->
-  <!-- Hobbies & Interests Section (Reveal)
+  <!-- Commented Out Hobbies Section (Preserved as request) -->
+  <!--
   <section class="hobbies-section reveal" id="hobbies">
     <div class="section-container">
-      <h2 class="section-title">Hobbies</h2>
+      <h2 class="section-title">{{ getText('Hobbies', 'રસો અને રુચિઓ') }}</h2>
       <div class="hobbies-grid">
 
         <div class="hobby-card">
           <div class="hobby-header">
             <span class="hobby-emoji">🎬</span>
-            <h3>Gujarati Cinema</h3>
+            <h3>{{ getText('Gujarati Cinema', 'ગુજરાતી સિનેમા') }}</h3>
           </div>
           <p>
-            Studying the artistic and cultural evolution of regional Gujarati filmmaking, from historic storytelling to
-            the rapid modernization of modern local cinema.
+            {{ getText('Studying the artistic and cultural evolution of regional Gujarati filmmaking, from historic storytelling to the rapid modernization of modern local cinema.', 'પ્રાદેશિક ગુજરાતી ફિલ્મોના કલાત્મક વિકાસનો અભ્યાસ.') }}
           </p>
         </div>
 
         <div class="hobby-card">
           <div class="hobby-header">
             <span class="hobby-emoji">📈</span>
-            <h3>Python Stock Market Tools</h3>
+            <h3>{{ getText('Python Stock Market Tools', 'શેરબજાર માટે પાયથોન ટૂલ્સ') }}</h3>
           </div>
           <p>
-            Building machine-learning scripts in Python using pandas, numpy, and APIs to run automated indicators,
-            backtest trading patterns, and log market habits.
+            {{ getText('Building machine-learning scripts in Python using pandas, numpy, and APIs to run automated indicators, backtest trading patterns, and log market habits.', 'શેરબજાર વિશ્લેષણ માટે પાયથોન સ્ક્રીપ્ટ્સ અને ટૂલ્સનું નિર્માણ.') }}
           </p>
         </div>
 
         <div class="hobby-card">
           <div class="hobby-header">
-            <span class="hobby-emoji">💰</span>
-            <h3>Personal Finance</h3>
+            <span class="hobby-emoji">📊</span>
+            <h3>{{ getText('Personal Finance', 'વ્યક્તિગત નાણાકીય આયોજન') }}</h3>
           </div>
           <p>
-            Exploring wealth-building methods, mutual fund research, Indian financial markets, and designing custom
-            sheet automation to track investment goals.
+            {{ getText('Exploring wealth-building methods, mutual fund research, Indian financial markets, and designing custom sheet automation to track investment goals.', 'રોકાણ અને મ્યુચ્યુઅલ ફંડ સંબંધિત નાણાકીય આયોજન.') }}
           </p>
         </div>
 
@@ -408,19 +469,56 @@
   <!-- Gallery Section (Reveal) -->
   <section class="gallery-section reveal" id="gallery">
     <div class="section-container">
-      <span class="section-badge">Memories</span>
-      <h2 class="section-title">Photo Gallery</h2>
-      <p class="gallery-desc">A visual journey of traditional family roots and milestones.</p>
+      <span class="section-badge">{{ getText('Memories', 'સ્મરણો') }}</span>
+      <h2 class="section-title">{{ getText('Photo Gallery', 'ફોટો ગેલેરી') }}</h2>
+      <p class="gallery-desc">{{ getText('A visual journey of traditional family roots and milestones.', 'પરંપરાગત
+        પ્રસંગો અને કૌટુંબિક સ્મરણોની ઝાંખી.') }}</p>
       <div class="gallery-grid">
+
+        <div class="gallery-item">
+          <div class="gallery-img-wrapper">
+            <img src="/gallery_1.jpg" alt="" class="gallery-image-blur">
+            <img src="/gallery_1.jpg" alt="Dineshbhai and Kirtiben in traditional turbans" class="gallery-image"
+              (click)="openLightbox('/gallery_1.jpg', getText('Father & Mother in Traditional Saffa', 'પિતા અને માતા પરંપરાગત સાફામાં'))">
+            <div class="gallery-caption">
+              <h3>{{ getText('Father & Mother', 'પિતા અને માતા') }}</h3>
+              <p>{{ getText('Traditional Saffa & Saree', 'પરંપરાગત સાફો અને સાડી') }}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <div class="gallery-img-wrapper">
+            <img src="/gallery_2.jpg" alt="" class="gallery-image-blur">
+            <img src="/gallery_2.jpg" alt="Father, Sanket, and Mother in traditional turbans" class="gallery-image"
+              (click)="openLightbox('/gallery_2.jpg', getText('Family Portrait in Traditional Turbans', 'પરંપરાગત સાફા સાથે કૌટુંબિક ચિત્ર'))">
+            <div class="gallery-caption">
+              <h3>{{ getText('Family Portrait', 'કૌટુંબિક ચિત્ર') }}</h3>
+              <p>{{ getText('Sanket with Father & Mother', 'સંકેત પિતા અને માતા સાથે') }}</p>
+            </div>
+          </div>
+        </div>
 
         <div class="gallery-item">
           <div class="gallery-img-wrapper">
             <img src="/gallery_3.jpg" alt="" class="gallery-image-blur">
             <img src="/gallery_3.jpg" alt="Sanket in traditional yellow kurta with car background" class="gallery-image"
-              (click)="openLightbox('/gallery_3.jpg', 'Sanket - Traditional Kurta Portrait')">
+              (click)="openLightbox('/gallery_3.jpg', getText('Sanket - Traditional Kurta Portrait', 'સંકેત - પરંપરાગત કુર્તા રેખાચિત્ર'))">
             <div class="gallery-caption">
-              <h3>Sanket</h3>
-              <p>Traditional Kurta Portrait</p>
+              <h3>{{ getText('Sanket', 'સંકેત') }}</h3>
+              <p>{{ getText('Traditional Kurta Portrait', 'પરંપરાગત કુર્તા રેખાચિત્ર') }}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="gallery-item">
+          <div class="gallery-img-wrapper">
+            <img src="/gallery_4.jpg" alt="" class="gallery-image-blur">
+            <img src="/gallery_4.jpg" alt="Sanket standing leaning against dark car" class="gallery-image"
+              (click)="openLightbox('/gallery_4.jpg', getText('Sanket - Smart Casual Outdoor Portrait', 'સંકેત - સ્માાર્ટ કેઝ્યુઅલ રેખાચિત્ર'))">
+            <div class="gallery-caption">
+              <h3>{{ getText('Outdoor Portrait', 'બહારનું રેખાચિત્ર') }}</h3>
+              <p>{{ getText('Smart Casual Leaning Style', 'સ્માર્ટ કેઝ્યુઅલ સ્ટાઈલ') }}</p>
             </div>
           </div>
         </div>
@@ -429,10 +527,10 @@
           <div class="gallery-img-wrapper">
             <img src="/gallery_5.jpg" alt="" class="gallery-image-blur">
             <img src="/gallery_5.jpg" alt="Selfie of Sanket, Mother, and Father at event" class="gallery-image"
-              (click)="openLightbox('/gallery_5.jpg', 'Family Selfie at Event')">
+              (click)="openLightbox('/gallery_5.jpg', getText('Family Selfie at Event', 'પારિવારિક સેલ્ફી ઉત્સવમાં'))">
             <div class="gallery-caption">
-              <h3>Family Event Selfie</h3>
-              <p>Beautiful Celebratory Moment</p>
+              <h3>{{ getText('Family Event Selfie', 'પારિવારિક સેલ્ફી') }}</h3>
+              <p>{{ getText('Beautiful Celebratory Moment', 'સુંદર ઉત્સવની પળો') }}</p>
             </div>
           </div>
         </div>
@@ -458,24 +556,28 @@
 <footer class="footer">
   <div class="footer-container">
     <div class="footer-info">
-      <h3>Sanket Hirani</h3>
-      <p>Full Stack .NET Developer & Chemistry Graduate.</p>
+      <h3>{{ getText('Sanket Hirani', 'સંકેત હિરાણી') }}</h3>
+      <p>{{ getText('Full Stack .NET Developer & Chemistry Graduate.', 'ફુલ સ્ટેક .NET ડેવલપર અને કેમિસ્ટ્રી સ્નાતક.')
+        }}</p>
     </div>
     <div class="footer-links">
-      <a href="#about">About</a>
-      <a href="#skills">Soft Skills</a>
-      <a href="#education">Education</a>
-      <a href="https://sanket-portfolio-black.vercel.app" target="_blank" rel="noopener">Professional Portfolio ↗</a>
+      <a href="#about">{{ getText('About', 'પરિચય') }}</a>
+      <a href="#skills">{{ getText('Soft Skills', 'સોફ્ટ સ્કિલ્સ') }}</a>
+      <a href="#education">{{ getText('Education', 'અભ્યાસ') }}</a>
+      <a href="https://sanket-portfolio-black.vercel.app" target="_blank" rel="noopener">{{ getText('Professional
+        Portfolio ↗', 'વ્યાવસાયિક પોર્ટફોલિયો ↗') }}</a>
     </div>
     <div class="footer-contact" id="contact">
-      <p>📧 Email: <a href="mailto:sankethirani1402@gmail.com">sankethirani1402@gmail.com</a></p>
-      <p>📞 Contact: <a href="tel:+918155947540">+91 81559 47540</a></p>
-      <p>🔗 LinkedIn: <a href="https://www.linkedin.com/in/sankethirani" target="_blank" rel="noopener">sankethirani</a>
+      <p>📧 {{ getText('Email:', 'ઇમેઇલ:') }} <a href="mailto:sankethirani1402@gmail.com">sankethirani1402@gmail.com</a>
       </p>
+      <p>📞 {{ getText('Contact:', 'સંપર્ક નંબર:') }} <a href="tel:+918155947540">+91 81559 47540</a></p>
+      <p>🔗 {{ getText('LinkedIn:', 'લિંક્ડઇન:') }} <a href="https://www.linkedin.com/in/sankethirani" target="_blank"
+          rel="noopener">sankethirani</a></p>
     </div>
   </div>
   <div class="footer-bottom">
-    <p>&copy; 2026 <span class="name-brand">Sanket Hirani</span>. All Rights Reserved. Built with Angular & Cyber-Dark
-      CSS.</p>
+    <p>&copy; 2026 <span class="name-brand">{{ getText('Sanket Hirani', 'સંકેત હિરાણી') }}</span>. {{ getText('All
+      Rights Reserved. Built with Angular & Cyber-Dark CSS.', 'સર્વાધિકાર સુરક્ષિત. એન્ગ્યુલર અને સાયબર-ડાર્ક થીમ દ્વારા
+      નિર્મિત.') }}</p>
   </div>
 </footer>

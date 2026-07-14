@@ -16,13 +16,23 @@ interface Particle {
   styleUrl: './app.component.css',
 })
 export class App implements AfterViewInit, OnDestroy {
-  protected readonly title = signal('portfolio');
   protected readonly isMenuOpen = signal(false);
   protected readonly activeSection = signal('about');
 
   // Lightbox signal controls for stylish popup overlay
   protected readonly activeLightboxImage = signal<string | null>(null);
   protected readonly activeLightboxCaption = signal<string | null>(null);
+
+  protected readonly currentLang = signal<'EN' | 'GJ'>('EN');
+
+  toggleLanguage() {
+    this.currentLang.set(this.currentLang() === 'EN' ? 'GJ' : 'EN');
+  }
+
+  getText(en: string, gj: string): string {
+    return this.currentLang() === 'EN' ? en : gj;
+  }
+
 
   @ViewChild('particleCanvas') canvasRef!: ElementRef<HTMLCanvasElement>;
   
