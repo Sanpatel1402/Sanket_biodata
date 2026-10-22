@@ -933,7 +933,7 @@ li {
 
 .education-portion-card {
   display: grid;
-  grid-template-columns: 1.25fr 0.75fr;
+  grid-template-columns: 1fr;
   background: var(--bg-secondary);
   border: 1px solid var(--border-color);
   border-radius: 20px;
